@@ -1,41 +1,117 @@
 # Acoustic and robotic experiment acquisition
 
-## Pressure profiles
+## 1. Acoustic pressure measurements
 
-The current ContactlessCaging research manuscript reports a nominal microphone measurement region of 60 × 60 mm around the acoustic trapping location. Figure 7a shows one-dimensional tabulated pressure-amplitude profiles along the available 0–40 mm scan coordinate. These profiles comprise individual PATs and the simultaneous four-array configuration. Figure 7a marks linearly extrapolated endpoint values for Robots 1 and 2 at 39.5 and 40 mm; those points are different from direct samples.
+Figure 7a presents independently measured one-dimensional
+acoustic pressure-amplitude profiles over a 0–40 mm scan
+coordinate for two configurations:
 
-A usable CSV for `analysis/pressure_profiles.py` has columns:
+- Individual-array reference configuration.
+- Combined four-robot configuration.
 
-```csv
-scan_position_mm,robot1_pa,robot2_pa,robot3_pa,robot4_pa,four_robots_pa,sample_origin
-```
+Both profiles were independently obtained using microphone
+measurements. The combined four-robot pressure profile
+was not calculated by summing or scaling individual-array
+pressure profiles.
 
-Enter the original microphone readings and mark each row `measured` or `extrapolated`. Keep the acquisition spacing, probe orientation, calibration details and exact scan axis with the source data. Do not infer a full two-dimensional pressure map from the plotted one-dimensional curves.
+Separate pressure measurements of all four individual
+acoustic arrays are unavailable in the archived dataset.
 
-## Robot trajectories
+The available measurements are provided in:
 
-The paper uses PhaseSpace markers on the PAT boards. For four robots, the plotted formation trajectory is the geometric centre of four board-reference positions:
+`Supplementary_Data/Supplementary_Data_1_Acoustic_Pressure.xlsx`
 
-\[c(t) = \frac{1}{4}\sum_{i=1}^{4}p_i(t)\]
+These one-dimensional measurements should not be interpreted
+as a complete two-dimensional or three-dimensional acoustic
+pressure field.
 
-The single-robot comparison uses one tracked PAT-board reference. Each plotted trajectory is represented by 11 samples, while transport success rates are based on 15 independent trials for each configuration. The reported figures distinguish the commanded 100 cm reference path and individual robot/formation trajectories from the unmeasured instantaneous EPS particle position.
+## 2. Robot trajectory measurements
 
-Create a CSV with measured data:
+The experimental system uses PhaseSpace tracking of the
+PAT-board reference positions.
 
-```csv
-x_cm,y_cm
-```
+The single-robot trajectory corresponds to one tracked
+PAT-board reference position, whereas the four-robot
+trajectory represents the geometric centre of the four
+PAT-board reference positions.
 
-Compute deviations from the paper's straight reference y = 40 cm with:
+Each plotted trajectory contains 11 sampled positions.
+The reference trajectory corresponds to a commanded
+transport distance of 100 cm.
 
-```bash
-python analysis/transport_metrics.py path_to_measured_trajectory.csv --reference-y-cm 40
-```
+The trajectory measurements represent PAT-board motion
+rather than the instantaneous position of the levitated
+EPS particle.
 
-For the four-robot centre, first align timestamped PAT-board positions and compute their mean x and mean y. The output script computes mean absolute deviation, maximum absolute deviation and RMS lateral error.
+The available trajectory data are provided in:
 
-## Trial reporting
+`Supplementary_Data/Supplementary_Data_2_Trajectory.csv`
 
-A full-path transport is a success only when the 2 mm EPS particle remains levitated throughout the prescribed path and reaches the destination without falling. The revised paper reports 12 successful four-robot trials out of 15 (80%) and 14 successful single-robot trials out of 15 (approximately 93%). The nominal 20 s reference-duration estimate is calculated as 100 cm / (5 cm/s).
+Individual trial identifiers and timestamped trajectory
+records for all 15 transport trials are unavailable in
+the archived dataset.
 
-Retain separate files for observed trial outcomes, PAT-board trajectory samples, pressure measurements, acquisition timestamps and oscilloscope offset measurements. Record the files' acquisition dates and apparatus configurations.
+## 3. Transport trial outcomes
+
+A successful transport trial is defined as completion of
+the prescribed transport path while maintaining levitation
+of the EPS particle without falling.
+
+| Configuration | Total trials | Successful | Unsuccessful |
+| --- | ---: | ---: | ---: |
+| Single robot | 15 | 14 | 1 |
+| Four robots | 15 | 12 | 3 |
+
+The corresponding success rates are 93.3% and 80.0%,
+respectively.
+
+The commanded transport distance was 100 cm, with a
+nominal transport velocity of approximately 5 cm/s.
+
+The nominal transport duration of 20 seconds is calculated
+from the commanded distance and velocity. It is not an
+experimentally measured mean transport duration.
+
+The available aggregate results are provided in:
+
+`Supplementary_Data/Supplementary_Data_3_Transport_Outcomes.xlsx`
+
+Individual trial-level records are unavailable in the
+archived dataset.
+
+## 4. Clock synchronisation measurements
+
+The FPGA–IR clock synchronisation system operates at
+40 kHz, corresponding to a nominal signal period
+of 25 microseconds.
+
+| Robot pair | Temporal offset (µs) | Time base (µs/div) |
+| --- | ---: | ---: |
+| Robot 1–2 | 2.0 | 10 |
+| Robot 1–3 | 1.9 | 5 |
+| Robot 1–4 | 2.0 | 10 |
+
+The maximum observed temporal offset was 2.0 microseconds,
+corresponding to an equivalent phase offset of 28.8 degrees.
+
+The original oscilloscope screenshots and accompanying
+measurement summary are provided in:
+
+`Supplementary_Data/Supplementary_Data_4_Clock_Synchronisation/`
+
+The BMP files are original oscilloscope display images
+rather than raw numerical waveform samples.
+
+Continuous timing logs, total monitoring duration and
+systematic cycle-to-cycle timing jitter measurements
+are unavailable.
+
+## 5. Data limitations
+
+The archived experimental records support the reported
+pressure profiles, sampled robot trajectories, aggregate
+transport outcomes and representative clock synchronisation
+measurements.
+
+Unavailable measurements have not been reconstructed
+or replaced with synthetic experimental data.

@@ -25,37 +25,26 @@ The ContactlessCaging platform consists of four TurtleBot3 Burger robots. Each r
 ContactlessCaging/
 ├── ContactlessCaging_Code/
 │   └── WirelessBoard/
-│       ├── WirelessBoard.sln                          # Visual Studio solution
-│       ├── WirelessBoard/
-│       │   ├── AcoustoBots_GSPAT_FocalPoint_Hinge_Bead_Cooperative_Four.cpp
-│       │   ├── WirelessBoard.vcxproj
-│       │   ├── board_mini.pat
-│       │   └── ip_addresses.pat
-│       ├── AsierInhoUDP/                             # PAT UDP driver
-│       └── GSPAT_SolverV2/                           # C++/OpenCL GS-PAT solver
 ├── ContactlessCaging_Images/
 ├── ContactlessCaging_Videos/
 ├── ros2_ws/
-│   └── src/contactlesscaging_control/                # ROS 2 support package
-│       ├── contactlesscaging_control/
-│       │   ├── control_math.py
-│       │   ├── formation_controller.py
-│       │   ├── phasespace_udp_bridge.py
-│       │   └── transport_reference.py
-│       ├── launch/
-│       └── config/formation.yaml
+│   └── src/contactlesscaging_control/
 ├── analysis/
+│   ├── Figure7a_Plot.py
+│   ├── Figure7b_Plot.py
 │   ├── transport_metrics.py
-│   └── pressure_profiles.py
+│   └── README.md
+├── Supplementary_Data/
+│   ├── Supplementary_Data_1_Acoustic_Pressure.xlsx
+│   ├── Supplementary_Data_2_Trajectory.csv
+│   ├── Supplementary_Data_3_Transport_Outcomes.xlsx
+│   └── Supplementary_Data_4_Clock_Synchronisation/
 ├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── ACQUISITION_AND_DATA.md
-│   ├── DEPLOYMENT_STEPS.md
-│   └── SOURCE_PROVENANCE.md
 ├── tests/
+├── requirements.txt
+├── CITATION.cff
 ├── .gitignore
 └── README.md
-```
 
 ## 3. Hardware requirements
 
@@ -168,6 +157,84 @@ ros2 service call /formation/start std_srvs/srv/Trigger '{}'
 ```
 
 Emergency software stop for each node: `ros2 param set /robotN/formation_controller enabled false`. Use the hardware emergency stop where required.
+
+```markdown
+## 8. Experimental evaluation
+
+### 8.1. Acoustic pressure and trajectory tracking
+
+![Experimental evaluation](ContactlessCaging_Images/EvaluationResults.png)
+
+Figure. Experimental evaluation of ContactlessCaging.
+(a) Independently measured acoustic pressure profiles for
+the individual-array reference and combined four-robot
+configuration.
+(b) PhaseSpace-based trajectory tracking of the single-robot
+PAT board and four-robot PAT-board geometric centre.
+
+The trajectory measurements represent PAT-board motion
+rather than direct tracking of the levitated EPS particle.
+
+### 8.2. Contactless transport outcomes
+
+| Parameter | Single robot | Four robots |
+| --- | ---: | ---: |
+| Total experimental trials | 15 | 15 |
+| Successful trials | 14 | 12 |
+| Unsuccessful trials | 1 | 3 |
+| Transport success rate | 93.3% | 80.0% |
+| Commanded transport distance | 100 cm | 100 cm |
+| Nominal transport velocity | 5 cm/s | 5 cm/s |
+
+The reported transport outcomes demonstrate the feasibility
+of four-robot cooperative contactless transport under
+controlled laboratory conditions.
+
+### 8.3. Clock synchronisation
+
+![Clock synchronisation](ContactlessCaging_Images/ClockSyncResults.png)
+
+Figure. FPGA–IR clock synchronisation evaluation using
+three reference–follower oscilloscope measurements.
+
+| Robot pair | Temporal offset (µs) |
+| --- | ---: |
+| Robot 1–2 | 2.0 |
+| Robot 1–3 | 1.9 |
+| Robot 1–4 | 2.0 |
+
+The maximum observed temporal offset was 2.0 µs,
+corresponding to an equivalent phase offset of 28.8°
+at the operating frequency of 40 kHz.
+
+The reported maximum represents the largest observed
+offset among the three available measurements rather
+than a statistical upper bound on synchronisation error.
+
+## Code and data availability
+
+The available source code, analysis scripts and supporting
+experimental datasets are provided in this repository.
+
+The supplementary datasets include:
+
+- Supplementary Data 1: Acoustic pressure measurements.
+- Supplementary Data 2: PhaseSpace-based robot trajectories.
+- Supplementary Data 3: Aggregate transport trial outcomes.
+- Supplementary Data 4: Original oscilloscope screenshots
+  and clock synchronisation measurement summaries.
+
+The limitations of the available experimental records are
+documented in the corresponding data descriptions and
+docs/ACQUISITION_AND_DATA.md.
+
+For source-code provenance and implementation boundaries,
+refer to docs/SOURCE_PROVENANCE.md.
+
+A versioned archive of the available source code,
+analysis scripts and supporting experimental datasets
+is available through Zenodo:
+https://doi.org/10.5281/zenodo.25588245
 
 ## References and how to cite
 

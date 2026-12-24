@@ -1,4 +1,5 @@
-cff-version: 1.2.0
+cff-version: 1.0.0
+doi: 10.5281/zenodo.25588245
 message: "Please cite the ContactlessCaging project and the related publications listed in README.md."
 title: "ContactlessCaging: Collective Contactless Transport via Distributed Acoustic Caging in a Physical Robot Swarm"
 type: software
