@@ -1,14 +1,15 @@
-cff-version: 1.0.0
-doi: 10.5281/zenodo.25588245
-message: "Please cite the ContactlessCaging project and the related publications listed in README.md."
+cff-version: 1.2.0
+message: "Please cite this software and the associated research manuscript."
 title: "ContactlessCaging: Collective Contactless Transport via Distributed Acoustic Caging in a Physical Robot Swarm"
 type: software
+version: 1.0.1
+doi: 10.5281/zenodo.25588245
 authors:
   - family-names: Kemsaram
     given-names: Narsimlu
   - family-names: Subramanian
     given-names: Sriram
-repository-code: https://github.com/narsimlukemsaram/ContactlessCaging
+repository-code: "https://github.com/narsimlukemsaram/ContactlessCaging"
 keywords:
   - swarm robotics
   - acoustic levitation
