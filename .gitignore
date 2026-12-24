@@ -30,3 +30,18 @@ __pycache__/
 rosbag2_*/
 .local/
 *.user
+
+# Temporary data and document files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ROS 2 generated directories
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python virtual environments
+.venv/
+venv/

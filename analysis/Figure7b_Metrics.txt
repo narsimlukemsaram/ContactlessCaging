@@ -1,0 +1,16 @@
+Figure 7b: lateral deviation relative to reference y = 40 cm
+Source: original transport.py; 11 sampled positions per curve.
+Coordinates represent PhaseSpace robot/PAT-board tracking, NOT particle tracking.
+This set of 11 samples is distinct from the repeated transport trials (15 trials per configuration).
+
+Single-robot PAT-board position:
+  Mean absolute lateral deviation: 1.665 cm
+  Maximum absolute lateral deviation: 3.670 cm
+  Lateral RMSE: 1.940 cm
+
+Four-robot PAT-board geometric centre:
+  Mean absolute lateral deviation: 1.213 cm
+  Maximum absolute lateral deviation: 2.450 cm
+  Lateral RMSE: 1.386 cm
+
+This comparison is descriptive; robot reference points differ across configurations.

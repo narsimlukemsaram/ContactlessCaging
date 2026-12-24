@@ -1,12 +1,78 @@
-# Analysis scripts
+# ContactlessCaging experimental analysis
 
-`transport_metrics.py` reads a measured PAT-board trajectory CSV with `x_cm,y_cm` and calculates mean absolute lateral deviation, maximum deviation and lateral RMSE against the reference `y = 40 cm` by default.
+This directory contains analysis and plotting scripts
+supporting the ContactlessCaging experimental evaluation.
 
-`pressure_profiles.py` plots measured 1D pressure-amplitude profiles from a supplied microphone CSV. It keeps measured and extrapolated samples visually distinguishable.
+## 1. Software requirements
 
-These scripts contain no hard-coded experimental measurements. Supply the original recorded files in the specified CSV schema and document acquisition conditions. For the four-robot centre, calculate the average of the four PAT-board reference positions at each timestamp before running the trajectory script.
+- Python 3
+- NumPy
+- Pandas
+- Matplotlib
+- OpenPyXL
 
-```bash
-python analysis/transport_metrics.py data/robot_trajectory.csv --reference-y-cm 40
-python analysis/pressure_profiles.py data/pressure_profiles.csv --output figure7a.png
-```
+Install the required packages from the repository root:
+
+    python -m pip install -r requirements.txt
+
+## 2. Figure 7a: Acoustic pressure profiles
+
+Script:
+
+    analysis/Figure7a_Plot.py
+
+Input dataset:
+
+    Supplementary_Data/Supplementary_Data_1_Acoustic_Pressure.xlsx
+
+Run from the repository root:
+
+    python analysis/Figure7a_Plot.py Supplementary_Data/Supplementary_Data_1_Acoustic_Pressure.xlsx
+
+The script generates the acoustic pressure comparison
+between the individual-array reference and the combined
+four-robot configuration.
+
+## 3. Figure 7b: Robot trajectory tracking
+
+Script:
+
+    analysis/Figure7b_Plot.py
+
+Associated dataset:
+
+    Supplementary_Data/Supplementary_Data_2_Trajectory.csv
+
+Run from the repository root:
+
+    python analysis/Figure7b_Plot.py
+
+The script reproduces the reference path, single-robot
+PAT-board trajectory and four-robot PAT-board
+geometric-centre trajectory.
+
+The current plotting script contains the corresponding
+11 sampled trajectory coordinates.
+
+## 4. Trajectory performance metrics
+
+The transport_metrics.py script calculates:
+
+- Mean absolute lateral deviation.
+- Maximum absolute lateral deviation.
+- Lateral root-mean-square error (RMSE).
+
+The reference lateral position is 40 cm.
+
+The metrics are descriptive results calculated from
+the 11 plotted trajectory samples and are not
+across-trial statistical estimates.
+
+The original transport_metrics.py utility expects a
+separate trajectory CSV with x_cm and y_cm columns.
+
+## 5. Experimental data
+
+The supplementary datasets and their limitations
+are documented in the Supplementary_Data directory
+and docs/ACQUISITION_AND_DATA.md.
